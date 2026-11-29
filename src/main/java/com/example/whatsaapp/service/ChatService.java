@@ -8,6 +8,7 @@ import com.example.whatsaapp.repository.ChatRepository;
 import com.example.whatsaapp.repository.ChatUserRepository;
 import com.example.whatsaapp.repository.MessageRepository;
 import com.example.whatsaapp.repository.UserRepository;
+import com.example.whatsaapp.websocket.PresenceService;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.Authentication;
@@ -25,6 +26,7 @@ public class ChatService {
     private final UserRepository userRepository;
     private final MessageRepository messageRepository;
     private final ChatMapper chatMapper;
+    private final PresenceService presenceService;
 
 
     private String generateChatKey(Long id1, Long id2) {
@@ -66,9 +68,9 @@ public class ChatService {
                        .orElseThrow(() -> new EntityNotFoundException("User not found"));
 
                long unReadCount = messageRepository.countUnreadMessages(chatUser.getLastReadAt(),chat.getChatId(),currentUser.getUserId());
-               //check is user online here
+               boolean isUserOnline = presenceService.isUserOnline(otherUser.getEmail());
                var lastMessage = chat.getLastMessage() != null ? chat.getLastMessage() : "";
-               return chatMapper.toChatResponse(chat,currentUser,lastMessage,unReadCount,Boolean.TRUE);
+               return chatMapper.toChatResponse(chat,currentUser,lastMessage,unReadCount,isUserOnline);
 
           } ).toList();
 

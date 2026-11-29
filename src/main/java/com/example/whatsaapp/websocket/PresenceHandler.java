@@ -1,6 +1,7 @@
 package com.example.whatsaapp.websocket;
 
 import com.example.whatsaapp.dto.UserOnlineEvent;
+import com.example.whatsaapp.service.MessageService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Service;
@@ -14,6 +15,6 @@ public class PresenceHandler {
 
     @EventListener
     public void handleUserCameOnline(UserOnlineEvent event) {
-        messageService.handleUserCameOnline(event.email);
+        messageService.handleUserCameOnline(event.email());
     }
 }
