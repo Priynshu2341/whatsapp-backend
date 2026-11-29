@@ -33,12 +33,12 @@ public interface MessageRepository extends JpaRepository<Message,Long> {
                                    Pageable pageable);
 
     @Query("""
-        SELECT COUNT(m)
-        FROM Message m
-        WHERE m.chat.chatId = :chatId
-        AND (:lastReadAt IS NULL OR m.createdAt > :lastReadAt)
-        AND m.sender.userId != :userId
-   """)
+          SELECT COUNT(m)
+          FROM Message m
+          WHERE m.chat.chatId = :chatId
+          AND m.createdAt > :lastReadAt
+          AND m.sender.userId != :userId
+        """)
     long countUnreadMessages(@Param("lastReadAt") LocalDateTime lastReadAt,
                              @Param("chatId") Long chatId,
                              @Param("userId") Long userId);

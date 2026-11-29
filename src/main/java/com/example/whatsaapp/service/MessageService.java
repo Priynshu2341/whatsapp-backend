@@ -133,7 +133,7 @@ public class MessageService {
         boolean isChatSame = activeChat != null && activeChat.equals(chat.getChatId());
 
         if (isOnline && isChatSame) {
-            messageStatus = MessageStatus.SEEN;
+            messageStatus = MessageStatus.READ;
         }else if (isOnline) {
             messageStatus = MessageStatus.DELIVERED;
         }else {
